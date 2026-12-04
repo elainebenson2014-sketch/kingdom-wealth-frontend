@@ -20,7 +20,11 @@
 //      your actual Supabase schema, then redeploy.
 // =============================================================================
 
-const ANTHROPIC_MODEL = "claude-sonnet-4-6"; // swap to "claude-haiku-4-5-20251001" for lower cost per message
+// AI School Week 2: the model name lives in ONE place — the CLAUDE_MODEL
+// environment variable in Vercel. When Anthropic retires a model, change it
+// there and redeploy; no code upload needed. The fallback below is used only
+// if CLAUDE_MODEL is not set.
+const ANTHROPIC_MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-4-6";
 
 export default async function handler(req, res) {
   // Only accept POST
